@@ -1,0 +1,59 @@
+{
+  "questions": 12,
+  "results": {
+    "bm25": {
+      "hit_at_10": 0.25,
+      "mrr_at_10": 0.167,
+      "ranks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        1,
+        null,
+        2,
+        null,
+        2
+      ]
+    },
+    "dense": {
+      "hit_at_10": 0.417,
+      "mrr_at_10": 0.319,
+      "ranks": [
+        null,
+        null,
+        1,
+        null,
+        1,
+        null,
+        3,
+        1,
+        null,
+        null,
+        null,
+        2
+      ]
+    },
+    "hybrid": {
+      "hit_at_10": 0.833,
+      "mrr_at_10": 0.508,
+      "ranks": [
+        null,
+        2,
+        1,
+        1,
+        1,
+        2,
+        4,
+        1,
+        null,
+        5,
+        7,
+        2
+      ]
+    }
+  }
+}

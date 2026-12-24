@@ -1,0 +1,34 @@
+{
+  "question": "Why did revenue drop on 14 June?",
+  "metrics": [
+    {
+      "name": "Revenue", "unit": "₹", "max": 80000,
+      "current": [21000,16000,10000,9000,8000,14000,18000,32000,42000,52000,54000,51000,64000,64000,32000,30000,26000,28000,33000,35000,34000,29000,23000,14000],
+      "previous": [22000,15000,12000,8000,9000,13000,19000,30000,45000,50000,56000,51000,62000,65000,60000,58000,54000,55000,64000,68000,67000,55000,46000,24000]
+    },
+    {
+      "name": "UPI failure rate", "unit": "%", "max": 80,
+      "current": [4,3,4,3,2,4,3,2,4,3,3,4,2,3,64,62,65,67,68,61,65,64,63,62],
+      "previous": [3,2,4,3,4,3,3,2,3,4,2,3,3,4,3,3,4,4,3,3,3,2,3,4]
+    },
+    {
+      "name": "Checkout sessions", "unit": "", "max": 200,
+      "current": [54,40,32,21,25,34,47,76,111,126,141,130,156,162,151,144,135,139,158,171,169,136,113,61],
+      "previous": [55,38,30,20,23,33,48,75,113,125,140,128,155,163,150,145,135,138,160,170,168,138,115,60]
+    }
+  ],
+  "evidence": [
+    {"id": 1, "source": "Order ledger", "summary": "Revenue fell 26.7% week over week", "detail": "Successful payments totalled ₹7,39,000 on 14 June versus ₹10,08,000 on 7 June. Before 14:00 the totals differed by only ₹2,000.", "metric": 0},
+    {"id": 2, "source": "Payment logs", "summary": "UPI failures jumped from 3% to 64% at 14:00", "detail": "The share of failed UPI attempts rose from 3% in the 13:00 hour to 64% in the 14:00 hour. It stayed above 60% for the rest of the day. The logs contain no provider error codes.", "metric": 1},
+    {"id": 3, "source": "Checkout events", "summary": "Checkout traffic held steady", "detail": "There were 151 checkout sessions at 14:00, compared with 150 the previous Sunday. Session counts stayed within three of the prior week in each subsequent hour.", "metric": 2}
+  ],
+  "report": {
+    "verdict": "likely",
+    "headline": "UPI payment failures",
+    "claims": [
+      {"text": "Revenue fell by ₹2,69,000. Almost the entire gap opened after 14:00.", "sources": [1]},
+      {"text": "At the same time, the UPI failure rate jumped from 3% to 64%. Checkout traffic stayed steady, making a drop in demand less likely.", "sources": [2, 3]}
+    ],
+    "next_check": "Compare gateway error codes by provider to find out why UPI payments failed."
+  }
+}

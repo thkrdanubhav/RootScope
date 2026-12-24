@@ -1,0 +1,28 @@
+# Machine-local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Local data and logs
+*.log
+*.sqlite3
+data/generated/
+
+# macOS
+.DS_Store
+
+# Local data from Olist and derived research files
+data/raw/
+data/processed/
+
+# Offline assets, indexes and local runs
+.local/

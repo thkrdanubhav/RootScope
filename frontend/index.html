@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RootScope</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="report.js"></script>
+  </head>
+  <body>
+    <aside id="sidebar">
+      <a href="#home" class="brand"
+        ><img src="mark.svg" width="32" height="32" alt="" />RootScope</a
+      >
+      <button class="primary" data-action="ask">
+        <i data-icon="plus"></i>New investigation
+      </button>
+      <nav>
+        <button data-action="home">
+          <i data-icon="chart"></i>Investigations
+        </button>
+        <button data-action="search">
+          <i data-icon="search"></i>Review search
+        </button>
+        <button data-action="data">
+          <i data-icon="database"></i>Data &amp; methods
+        </button>
+      </nav>
+      <div id="recents"></div>
+      <div class="starter">
+        <h3>Standard reports</h3>
+        <div id="starters"></div>
+      </div>
+      <div class="dataset">
+        <div class="flag"><i data-icon="box"></i></div>
+        <div>
+          <strong>Olist Brazil</strong><small>Sep 2016 – Oct 2018</small>
+        </div>
+      </div>
+    </aside>
+    <button id="shade" aria-label="Close navigation"></button>
+    <div class="workspace">
+      <header>
+        <button id="menu" aria-label="Toggle navigation" aria-expanded="false">
+          <i data-icon="menu"></i>
+        </button>
+        <div id="crumb"></div>
+        <button
+          id="quick"
+          class="primary"
+          data-action="ask"
+          aria-label="New investigation"
+        >
+          <i data-icon="plus"></i><span>New</span>
+        </button>
+        <button class="outline" id="export" hidden>
+          <i data-icon="download"></i>Export<span> report</span>
+        </button>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="dialog" aria-labelledby="modalTitle">
+      <form id="form">
+        <div class="between">
+          <h2 id="modalTitle">New investigation</h2>
+          <button type="button" class="close" aria-label="Close">
+            <i data-icon="close"></i>
+          </button>
+        </div>
+        <label class="field"
+          >Business question<textarea
+            id="question"
+            required
+            maxlength="300"
+            minlength="2"
+            rows="3"
+            placeholder="Compare average freight by quarter in 2017."
+          ></textarea>
+        </label>
+        <div id="filters"></div>
+        <details id="suggestions">
+          <summary>Example questions</summary>
+          <div id="questions"></div>
+        </details>
+        <p id="formError" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="outline close">Cancel</button
+          ><button class="primary" type="submit">Run investigation</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="announcement" role="status" class="visually-hidden"></div>
+  </body>
+</html>
